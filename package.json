@@ -15,7 +15,8 @@
     "tagging": "node tagging.mjs",
     "lengkapi": "node lengkapi-paket.mjs",
     "finalisasi": "node finalisasi-paket.mjs",
-    "umumkan": "node umumkan-paket.mjs"
+    "umumkan": "node umumkan-paket.mjs",
+    "konsistensi": "node cek-konsistensi.mjs"
   },
   "keywords": [
     "sirup",
