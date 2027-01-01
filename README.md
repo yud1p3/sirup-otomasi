@@ -3,6 +3,8 @@
 Perangkat bantu otomasi pengelolaan **RUP (Rencana Umum Pengadaan)** pada [SIRUP](https://sirup.inaproc.id) — LKPP, melalui **Google Chrome / Brave** yang dibuka dengan mode remote debugging (CDP). Cocok dipakai oleh PA/KPA dan PPK di dinas/instansi mana pun.
 
 > **Panduan lengkap berilustrasi (PDF):** [`docs/PANDUAN-OTOMASI-SIRUP.pdf`](docs/PANDUAN-OTOMASI-SIRUP.pdf)
+>
+> **Panduan penerapan untuk OPD baru (PDF):** [`docs/PANDUAN-OPD-BARU.pdf`](docs/PANDUAN-OPD-BARU.pdf) · [versi Markdown](docs/PANDUAN-OPD-BARU.md)
 
 ## Fitur
 
