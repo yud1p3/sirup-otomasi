@@ -47,8 +47,11 @@ git --version
 ```bash
 git clone https://github.com/yud1p3/sirup-otomasi.git
 cd sirup-otomasi
-cp config.example.json config.json
+cp config.contoh-opd-baru.json config.json
 ```
+
+Contoh siap pakai tersedia di [`config.contoh-opd-baru.json`](../config.contoh-opd-baru.json).
+Semua nilai contoh (`lokasi`, aturan, jadwal, tagging) **wajib disesuaikan** dengan OPD Anda.
 
 `config.json` **tidak boleh di-commit** (sudah masuk `.gitignore`).
 

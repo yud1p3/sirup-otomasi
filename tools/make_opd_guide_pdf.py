@@ -77,9 +77,11 @@ def build():
     A(P('3. Unduh proyek & siapkan config', 'h1'))
     A(code('''git clone https://github.com/yud1p3/sirup-otomasi.git
 cd sirup-otomasi
-cp config.example.json config.json
+cp config.contoh-opd-baru.json config.json
 node --version     # pastikan >= v22'''))
     A(Spacer(1, 4))
+    A(P('Contoh siap pakai tersedia di <font name="DejaVuMono" size="8.5">config.contoh-opd-baru.json</font>. '
+        'Semua nilai contoh (lokasi, aturan, jadwal, tagging) <b>wajib disesuaikan</b> dengan OPD Anda.'))
     A(P('Berkas <font name="DejaVuMono" size="8.5">config.json</font> berisi data instansi dan '
         '<b>tidak boleh di-commit</b> (sudah masuk <font name="DejaVuMono" size="8.5">.gitignore</font>).'))
 

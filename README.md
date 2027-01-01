@@ -33,7 +33,7 @@ Semua script **default dry-run** (tidak mengubah data). Eksekusi nyata memakai `
 ```bash
 git clone https://github.com/yud1p3/sirup-otomasi.git
 cd sirup-otomasi
-cp config.example.json config.json   # lalu sesuaikan dengan dinas Anda
+cp config.contoh-opd-baru.json config.json   # lalu sesuaikan dengan dinas Anda
 ```
 
 1. Tutup semua jendela Chrome, lalu buka dengan port debug (disarankan profil khusus):
@@ -65,7 +65,7 @@ cp config.example.json config.json   # lalu sesuaikan dengan dinas Anda
 
 ## Konfigurasi
 
-Salin `config.example.json` menjadi `config.json` (file ini di-`.gitignore`). Aturan spesifik dinas — pola NP/P, aturan jenis & metode paket, jadwal khusus, lokasi — diatur di sana. Lihat panduan PDF untuk penjelasan tiap field dan contoh adaptasi.
+Salin `config.contoh-opd-baru.json` (atau `config.example.json`) menjadi `config.json` (file ini di-`.gitignore`). Aturan spesifik dinas — pola NP/P, aturan jenis & metode paket, jadwal khusus, lokasi — diatur di sana. Lihat panduan PDF untuk penjelasan tiap field dan contoh adaptasi.
 
 ## Keamanan
 
