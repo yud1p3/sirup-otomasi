@@ -1,0 +1,31 @@
+{
+  "name": "sirup-otomasi",
+  "version": "1.0.0",
+  "description": "Otomasi SIRUP (sirup.inaproc.id) via Chrome/Brave CDP: delegasi PA->PPK, tagging RKA, generate/lengkapi/finalisasi/umumkan paket RUP",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "cek": "node cdp-eval.mjs \"location.href\"",
+    "delegasi": "node delegasi.mjs",
+    "rka": "node explore-rka.mjs",
+    "tagging": "node tagging.mjs",
+    "lengkapi": "node lengkapi-paket.mjs",
+    "finalisasi": "node finalisasi-paket.mjs",
+    "umumkan": "node umumkan-paket.mjs"
+  },
+  "keywords": [
+    "sirup",
+    "rup",
+    "rka",
+    "inaproc",
+    "pengadaan",
+    "otomasi",
+    "cdp"
+  ],
+  "author": "",
+  "dependencies": {}
+}

@@ -1,0 +1,20 @@
+# Data lokal & rahasia — JANGAN pernah di-commit
+config.json
+profil/
+profile/
+rekaman/
+logs/
+*.log
+
+# Laporan internal (berisi data SKPD/pegawai)
+LAPORAN-RINGKASAN-SIRUP-2027.md
+
+# Script perekam lama (khusus Brave, tidak termasuk paket inti)
+rekam.mjs
+rekam-brave.mjs
+rekam-brave-cdp.mjs
+
+# Dependensi & artefak
+node_modules/
+.DS_Store
+*.tmp

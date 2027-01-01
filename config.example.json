@@ -1,0 +1,54 @@
+{
+  "tahunAnggaran": 2027,
+  "baseUrl": "https://sirup.inaproc.id",
+  "cdpPort": 9222,
+  "browser": "auto",
+  "userDataDir": "",
+  "browserArgs": [],
+  "lokasi": {
+    "id_provinsi": "15",
+    "id_kabupaten": "14831",
+    "detil_lokasi": "Nama Instansi Anda"
+  },
+  "paket": {
+    "tkdn": true,
+    "umkm": true,
+    "jadwalDefault": {
+      "pemilihan": ["2027-01", "2027-01"],
+      "kontrak": ["2027-02", "2027-12"],
+      "pemanfaatan": ["2027-02", "2027-12"]
+    },
+    "jadwalKhusus": {},
+    "aturan": [
+      { "nama": "Tagihan listrik", "cocok": "tagihan listrik", "jenis": 4, "metode": 16 },
+      { "nama": "Benda pos", "cocok": "benda pos", "jenis": 1, "metode": 16 },
+      { "nama": "Pajak/bea/perizinan", "cocok": "pembayaran pajak", "jenis": 4, "metode": 16 },
+      { "nama": "Bahan bakar & pelumas", "cocok": "bahan-bahan bakar dan pelumas", "jenis": 1, "metode": 16 },
+      { "nama": "Jasa konsultansi", "cocok": "jasa konsultansi", "jenis": 3, "metode": 8 },
+      { "nama": "Pemeliharaan bangunan gedung", "cocok": "pemeliharaan bangunan gedung", "jenis": 2, "metode": 8 },
+      { "nama": "Tenaga keamanan/kebersihan perorangan", "cocok": "tenaga (keamanan|kebersihan)", "jenis": 4, "metode": 8 },
+      { "nama": "Jasa pelayanan kearsipan", "cocok": "jasa pelayanan kearsipan", "jenis": 4, "metode": 9 },
+      { "nama": "Sewa kendaraan bermotor", "cocok": "sewa kendaraan bermotor", "jenis": 4, "metode": 9 },
+      { "nama": "Jasa/sewa/pemeliharaan lainnya", "cocok": "^belanja (jasa|sewa|pemeliharaan)\\b", "jenis": 4, "metode": 8 },
+      { "nama": "Natura / isi tabung gas", "cocok": "natura|isi tabung gas", "jenis": 1, "metode": 8 },
+      { "nama": "Rak arsip / rak besi / alat penyimpan", "cocok": "rak arsip|rak besi|alat penyimpan perlengkapan kantor", "jenis": 1, "metode": 8 },
+      { "nama": "Barang lainnya (e-purchasing)", "cocok": "^(belanja|hadiah)", "jenis": 1, "metode": 9 }
+    ]
+  },
+  "tagging": {
+    "npPatterns": [
+      "honorarium",
+      "jasa pegawai pemerintah dengan perjanjian kerja",
+      "iuran jaminan",
+      "perjalanan dinas",
+      "jasa juri",
+      "jasa pengelolaan bmd",
+      "jasa tenaga ahli"
+    ],
+    "kebersihanPattern": "jasa tenaga kebersihan",
+    "kebersihanMinPagu": 1000000,
+    "mixedPatterns": ["penghargaan atas suatu prestasi"],
+    "mixedItemNpPatterns": ["hadiah juara"],
+    "mixedItemPPatterns": ["hadiah trophy"]
+  }
+}
