@@ -28,7 +28,7 @@ Semua script **default dry-run** (tidak mengubah data). Eksekusi nyata memakai `
 ## Mulai cepat
 
 ```bash
-git clone https://github.com/<akun>/sirup-otomasi.git
+git clone https://github.com/yud1p3/sirup-otomasi.git
 cd sirup-otomasi
 cp config.example.json config.json   # lalu sesuaikan dengan dinas Anda
 ```

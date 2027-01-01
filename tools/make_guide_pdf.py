@@ -205,7 +205,7 @@ class Cover(Flowable):
 
         c.setFillColor(colors.HexColor('#64748B'))
         c.setFont('DejaVu', 8.5)
-        c.drawString(22, 8 * mm, 'Repo: github.com/<akun>/sirup-otomasi   •   Lisensi MIT   •   Tahun 2027')
+        c.drawString(22, 8 * mm, 'Repo: github.com/yud1p3/sirup-otomasi   •   Lisensi MIT   •   Tahun 2027')
 
 
 def on_page(canvas, doc):
@@ -347,7 +347,7 @@ codebuddy --version
     # ---------------- 3. PROYEK & LOGIN ----------------
     A(P('3. Menyiapkan Proyek & Login SIRUP', 'h1'))
     A(P('3.1 Kloning dan konfigurasi awal', 'h2'))
-    A(code('''git clone https://github.com/<akun>/sirup-otomasi.git
+    A(code('''git clone https://github.com/yud1p3/sirup-otomasi.git
 cd sirup-otomasi
 cp config.example.json config.json      # sesuaikan untuk dinas Anda (lihat Bagian 5)
 node --version                          # pastikan >= 22'''))
