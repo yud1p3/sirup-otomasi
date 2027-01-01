@@ -260,7 +260,7 @@ def build():
         ['<font name="DejaVuMono" size="8">lengkapi-paket.mjs</font>', 'Lengkapi field wajib paket (status 11 → 12)', 'PPK'],
         ['<font name="DejaVuMono" size="8">finalisasi-paket.mjs</font>', 'Finalisasi draf / FD (status 12 → 2)', 'PPK'],
         ['<font name="DejaVuMono" size="8">umumkan-paket.mjs</font>', 'Umumkan paket (status 2 → 3)', 'PA / KPA'],
-        ['<font name="DejaVuMono" size="8">cek-konsistensi.mjs</font>', 'Cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ RUP (P/NP)', 'PA / PPK'],
+        ['<font name="DejaVuMono" size="8">cek-konsistensi.mjs</font>', 'Cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ RUP ↔ Moner', 'PA / PPK'],
         ['<font name="DejaVuMono" size="8">cdp-eval.mjs</font>', 'Evaluasi JavaScript cepat di tab SIRUP', 'Utilitas'],
     ], [125, CW - 125 - 78, 78]))
     A(Spacer(1, 6))
@@ -625,8 +625,9 @@ node cdp-eval.mjs "location.href" rup''', [
     E(step('6.8 Cek konsistensi data (read-only)', 'PA / PPK', '''node cek-konsistensi.mjs
 node cek-konsistensi.mjs --tahun 2028
 node cek-konsistensi.mjs --json''', [
-        'Membandingkan Kelola Program, RKA (P / NP / S / Gaji / Belum), Struktur Anggaran (Operasi / Modal / BTT), dan total paket RUP.',
-        'Rumus kunci: Total RKA = P (paket RUP) + NP; Total RKA = Kelola Program = Struktur Anggaran; Belum Teridentifikasi = 0.',
+        'Membandingkan Kelola Program, RKA (P / NP / S / Gaji / Belum), Struktur Anggaran (Operasi / Modal / BTT), paket RUP, dan halaman Moner publik (Pagu Program / Pagu Pengadaan / Pagu Terumumkan / Selisih).',
+        'Rumus kunci: Total RKA = Kelola Program = Struktur Anggaran = Moner Pagu Program; Pagu Penyedia (P) = total paket RUP = Moner Pagu Pengadaan; Pagu Terumumkan = paket RUP status 3; NP = Total RKA − P; Belum Teridentifikasi = 0; Moner Selisih = 0.',
+        'Halaman Moner publik (Statistik Moner) memperbarui data setiap 3 jam setelah menu diakses — jika angka Moner belum berubah, akses ulang menu tersebut lalu cek kembali.',
         'Jika Belanja Modal di Struktur Anggaran tidak cocok (mis. 0), perbarui manual lewat tombol “Perbarui Struktur Anggaran”. Hindari langsung “Generate RKA” dari SIPD karena dapat memuat ulang data RKA/tagging.',
     ]))
     A(P('6.9 Ringkasan urutan perintah (all-in-one)', 'h2'))

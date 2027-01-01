@@ -14,7 +14,7 @@ Perangkat bantu otomasi pengelolaan **RUP (Rencana Umum Pengadaan)** pada [SIRUP
 | `lengkapi-paket.mjs` | Lengkapi field wajib paket (status 11 → 12) | PPK |
 | `finalisasi-paket.mjs` | Finalisasi draf / FD (status 12 → 2) | PPK |
 | `umumkan-paket.mjs` | Umumkan paket (status 2 → 3) | PA/KPA |
-| `cek-konsistensi.mjs` | Cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ RUP (P/NP), read-only | PA/PPK |
+| `cek-konsistensi.mjs` | Cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ RUP ↔ Moner (P/NP/terumumkan), read-only | PA/PPK |
 | `cdp-eval.mjs` | Evaluasi JS cepat di tab SIRUP | utilitas |
 
 Semua script **default dry-run** (tidak mengubah data). Eksekusi nyata memakai `--eksekusi --ya` dan mendukung `--paket <id>` untuk uji pilot.

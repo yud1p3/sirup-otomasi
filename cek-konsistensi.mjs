@@ -9,6 +9,7 @@
 //   2. RKA & status identifikasi (/sirup/rkadctr/indexdaerah) — P / NP / S / Gaji / Belum
 //   3. Struktur Anggaran (/sirup/strukturanggaranctr/strukturanggarannew) — Operasi/Modal/BTT
 //   4. Paket RUP Penyedia (/sirup/rup/penyedia) — total pagu paket
+//   5. Moner publik (/sirup/monerctr/indexpublic) — pagu program, pagu pengadaan, pagu terumumkan
 import fs from 'fs';
 import path from 'path';
 import { config, REK } from './lib/config.mjs';
@@ -197,7 +198,31 @@ const rupList = await tab.eval(`(async () => {
 const rup = {
   jumlah: rupList.length,
   total: rupList.reduce((a, x) => a + x.pagu, 0),
+  terumumkan: rupList.filter((x) => x.status === '3' || x.umum === 'true').reduce((a, x) => a + x.pagu, 0),
+  jumlahTerumumkan: rupList.filter((x) => x.status === '3' || x.umum === 'true').length,
   perStatus: rupList.reduce((a, x) => { a[x.status] = (a[x.status] || 0) + 1; return a; }, {}),
+};
+
+// 5) Moner publik — pagu program / pagu pengadaan / pagu terumumkan
+const monerRaw = await tab.eval(`(async () => {
+  const r = await fetch('/sirup/monerctr/getpaginateddatatablesprogram?keyword=&orderBy=id%20asc&page=0&limit=100', { headers: { 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store' });
+  const j = await r.json();
+  return j.content || [];
+})()`);
+const monerRows = (Array.isArray(monerRaw) ? monerRaw : []).map((x) => ({
+  kode: String(x.kode_programs || ''), nama: String(x.nama || ''),
+  pagu: Number(x.pagu) || 0,
+  pengadaan: Number(x.pagu_pengadaan) || 0,
+  terumumkan: Number(x.terumumkan) || 0,
+  selisih: Number(x.selisih) || 0,
+  persentase: Number(x.persentase) || 0,
+}));
+const moner = {
+  jumlah: monerRows.length,
+  pagu: monerRows.reduce((a, x) => a + x.pagu, 0),
+  pengadaan: monerRows.reduce((a, x) => a + x.pengadaan, 0),
+  terumumkan: monerRows.reduce((a, x) => a + x.terumumkan, 0),
+  selisih: monerRows.reduce((a, x) => a + x.selisih, 0),
 };
 
 // Rekonsiliasi
@@ -221,6 +246,14 @@ const rka = {
 
 for (const p of perProgram) {
   if (!sama(p.pagu, p.subPagu)) masalah.push(`Program ${p.kode} ${p.nama}: pagu program (${fmt(p.pagu)}) != jumlah sub kegiatan (${fmt(p.subPagu)})`);
+  const m = monerRows.find((x) => x.kode === p.kode);
+  if (!m) masalah.push(`Moner: program ${p.kode} tidak ditemukan di halaman Moner`);
+  else {
+    if (!sama(m.pagu, p.pagu)) masalah.push(`Moner ${p.kode}: Pagu Program (${fmt(m.pagu)}) != Kelola Program (${fmt(p.pagu)})`);
+    if (!sama(m.pengadaan, p.penyedia)) masalah.push(`Moner ${p.kode}: Pagu Pengadaan (${fmt(m.pengadaan)}) != Pagu Penyedia RKA (${fmt(p.penyedia)})`);
+    if (!sama(m.selisih, m.pengadaan - m.terumumkan)) masalah.push(`Moner ${p.kode}: Selisih (${fmt(m.selisih)}) != Pagu Pengadaan - Terumumkan (${fmt(m.pengadaan - m.terumumkan)})`);
+    if (m.selisih !== 0) masalah.push(`Moner ${p.kode}: masih ada Selisih ${rp(m.selisih)} (belum semua paket terumumkan)`);
+  }
 }
 
 const cek = [];
@@ -238,6 +271,10 @@ addCek('RKA BTT = Struktur Anggaran BTT', sama(rka.btt, struktur.btt), `${rp(rka
 addCek('RKA lain (non 5.1/5.2/5.3) = 0', sama(rka.lain, 0), rp(rka.lain));
 addCek('Total paket RUP = Pagu Penyedia (P)', sama(rup.total, rka.penyedia), `${rp(rup.total)} vs ${rp(rka.penyedia)}`);
 addCek('NP = Total RKA - Total paket RUP', sama(rka.np, rka.total - rup.total), `${rp(rka.np)} vs ${rp(rka.total - rup.total)}`);
+addCek('Moner: Pagu Program = Total RKA', sama(moner.pagu, rka.total), `${rp(moner.pagu)} vs ${rp(rka.total)}`);
+addCek('Moner: Pagu Pengadaan = Pagu Penyedia (P)', sama(moner.pengadaan, rka.penyedia), `${rp(moner.pengadaan)} vs ${rp(rka.penyedia)}`);
+addCek('Moner: Pagu Terumumkan = Paket RUP Terumumkan', sama(moner.terumumkan, rup.terumumkan), `${rp(moner.terumumkan)} vs ${rp(rup.terumumkan)}`);
+addCek('Moner: Selisih = 0', moner.selisih === 0, rp(moner.selisih));
 
 const semuaOk = cek.every((x) => x.ok) && masalah.length === 0;
 
@@ -245,7 +282,7 @@ if (JSON_MODE) {
   const out = {
     tahun: TAHUN, role: infoTab.role, waktu: new Date().toISOString(),
     program: programs.map((p) => ({ kode: p.kode, nama: p.nama, pagu: p.pagu })),
-    rka, struktur, rup,
+    rka, struktur, rup, moner: { ...moner, perProgram: monerRows },
     perProgram: perProgram.map((p) => ({ kode: p.kode, pagu: p.pagu, penyedia: p.penyedia, np: p.np, belum: p.belum, operasi: p.operasi, modal: p.modal })),
     cek, masalah, konsisten: semuaOk, log: LOGFILE,
   };
@@ -286,12 +323,21 @@ say(`  Terakhir diperbarui  : ${struktur.diperbarui || '-'}`);
 
 say('');
 say('=== 4. PAKET RUP PENYEDIA ===');
-say(`  Jumlah paket: ${rup.jumlah}`);
+say(`  Jumlah paket: ${rup.jumlah} (terumumkan: ${rup.jumlahTerumumkan})`);
 say(`  Total pagu  : ${rp(rup.total)}`);
+say(`  Terumumkan  : ${rp(rup.terumumkan)}`);
 say(`  Per status  : ${Object.entries(rup.perStatus).map(([k, v]) => `${k}=${v}`).join(', ') || '-'}`);
 
 say('');
-say('=== 5. HASIL CEK KONSISTENSI ===');
+say('=== 5. MONER PUBLIK (PAGU PENGADAAN & TERUMUMKAN) ===');
+say('  Kode    | Pagu Program   | Pagu Pengadaan | Terumumkan     | Selisih | Persentase');
+for (const m of monerRows) {
+  say(`  ${m.kode.padEnd(7)} | ${fmt(m.pagu).padStart(14)} | ${fmt(m.pengadaan).padStart(14)} | ${fmt(m.terumumkan).padStart(14)} | ${fmt(m.selisih).padStart(7)} | ${(m.persentase * 100).toFixed(2)}%`);
+}
+say(`  TOTAL   | ${fmt(moner.pagu).padStart(14)} | ${fmt(moner.pengadaan).padStart(14)} | ${fmt(moner.terumumkan).padStart(14)} | ${fmt(moner.selisih).padStart(7)} |`);
+
+say('');
+say('=== 6. HASIL CEK KONSISTENSI ===');
 for (const c of cek) say(`  [${c.ok ? 'OK' : 'SELISIH'}] ${c.label}: ${c.detail}`);
 if (masalah.length) {
   say('');

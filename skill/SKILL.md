@@ -21,7 +21,7 @@ description: "Otomasi SIRUP (sirup.inaproc.id) via Chrome/Brave CDP: delegasi PA
 | `lengkapi-paket.mjs` | lengkapi paket status 11 → 12 (`--eksekusi --ya [--paket <id>]`) | PPK |
 | `finalisasi-paket.mjs` | FD status 12 → 2 (`--eksekusi --ya [--paket <id>]`) | PPK |
 | `umumkan-paket.mjs` | umumkan status 2 → 3 (`--eksekusi --ya [--paket <id>]`) | PA/KPA |
-| `cek-konsistensi.mjs` | cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ paket RUP (P/NP), read-only (`--tahun`, `--json`) | PA/PPK |
+| `cek-konsistensi.mjs` | cek konsistensi RKA ↔ Kelola Program ↔ Struktur Anggaran ↔ paket RUP ↔ Moner (P/NP/terumumkan), read-only (`--tahun`, `--json`) | PA/PPK |
 | `cdp-eval.mjs "<js>" [id]` | evaluasi JS di tab SIRUP | utilitas |
 
 ## Status paket RUP Penyedia
@@ -35,8 +35,9 @@ description: "Otomasi SIRUP (sirup.inaproc.id) via Chrome/Brave CDP: delegasi PA
 - Detail paket: GET `/sirup/penyedia/<id>`.
 - Kelola Program: `/sirup/datatablectr/datatablelistprogramdaerahwithoutsubsatker` (DataTables).
 - Status identifikasi RKA per sub: `/sirup/rkadctr/rkadaerahkontenstatus`; rincian akun: `/sirup/rkadctr/rkadaerahkontentable`.
+- Moner publik: `/sirup/monerctr/getpaginateddatatablesprogram` (pagu, pagu_pengadaan, terumumkan, selisih).
 - Struktur Anggaran: GET `/sirup/strukturanggaranctr/strukturanggarannew`, simpan manual POST `/sirup/strukturanggaranctr/simpanstrukturanggaranpemda`.
-- `cek-konsistensi.mjs` memeriksa: Total RKA = Kelola Program = Struktur Anggaran; Operasi/Modal/BTT cocok; Total paket RUP = P; NP = Total RKA − paket RUP; Belum Teridentifikasi = 0.
+- `cek-konsistensi.mjs` memeriksa: Total RKA = Kelola Program = Struktur Anggaran = Moner (Pagu Program); Operasi/Modal/BTT cocok; Total paket RUP = P = Moner Pagu Pengadaan; Terumumkan = paket RUP status 3; NP = Total RKA − paket RUP; Belum Teridentifikasi = 0; Moner Selisih = 0.
 - Jika Modal Struktur Anggaran 0/selisih, perbarui manual lewat tombol "Perbarui Struktur Anggaran" — jangan langsung Generate RKA SIPD (bisa memuat ulang data RKA/tagging).
 
 ## Aturan kustomisasi
